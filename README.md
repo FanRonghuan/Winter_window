@@ -1,33 +1,32 @@
 # 冬日雪窗 · Winter Window
 
-> 有些冬天，只隔着一扇起霜的窗。
+在一扇起霜的窗前，把冬天捧在手心。擦开窗霜，让雪从指尖落下，或吹一口气，看雪在窗前散开。
 
-一件以玻璃上的冰霜为画布的浏览器互动小作品。擦开一角，窗后的世界慢慢露出来；等雪重新覆上玻璃，又像回到了刚下雪的时候。
+[打开体验 ↗](https://fanronghuan.github.io/Winter_window/)
 
-**[打开雪窗 ↗](https://fanronghuan.github.io/Winter_window/)** · [查看源码包](Winter-Window-release.zip)
+## 体验方式
 
-## 窗前的小实验
+- **手势优先：**开窗动画结束或点击「进入雪窗」后，浏览器会请求摄像头权限。允许后直接进入手势模式，无需再切换；切回触控会关闭摄像头。
+- **不授权也能玩：**拒绝授权、没有摄像头或点击「不用摄像头」后，仍可用鼠标和触屏擦雪、落雪、吹雪和扔雪球。选中「吹雪」后按住雪面，桌面也可按住 B 或空格。
+- **用吹气吹雪：**需要时在右上角单独开启麦克风。仅在曾主动开启且浏览器已授权时恢复，不会为本功能自动弹出麦克风权限。离开或隐藏页面时释放两种设备。
+- 摄像头和麦克风数据仅在浏览器处理，不发送到服务器。无需登录或提供 Gemini API Key。
 
-我想把浏览器窗口也变成作品的一部分：擦拭和吹气能让霜退开，摇一摇整扇窗，雪又会铺回来。摇窗复位的灵感来自 Melike Turgut 的 [Powdered Sugar](https://meliketurgut.com/)。
+- **重铺冰霜：**一阵细雪从窗顶洒下，在玻璃上重新铺成一层可擦开的霜。桌面端先还原窗口（退出最大化），按住浏览器顶部的空白处，让整个窗口左右来回晃两下。只移动网页里的鼠标不会触发。如果浏览器没有连续报告窗口位置，或正在全屏、使用手机，可点「重铺冰霜」；桌面也可按 R。
 
-<details>
-<summary>体验方式与设备权限</summary>
+## 在本地运行
 
-- 可以等开场自然转入窗前，也可以选择「进入雪窗」。主动进入时，浏览器会在需要时询问麦克风权限；允许后就能直接吹雪。自动转场不会弹授权框。不用麦克风也能用鼠标或触屏体验；想用手势时再开启摄像头。
-- 桌面端先退出最大化，抓住浏览器顶部空白处，快速左右摇两三下。全屏或手机上可以用「重铺冰霜」，桌面也可按 **R**。
-- 摄像头画面与麦克风声音在设备上处理。可以随时关麦；离开页面会释放设备。
-
-</details>
-
-## 本地运行
-
-下载并解压 `Winter-Window-release.zip`，用 Node.js 24 在解压后的目录运行：
+使用 Node.js 24：
 
 ```bash
 npm ci
 npm run dev
 ```
 
-## 技术与部署
+`npm run lint` 检查类型，`npm run build` 生成静态站点。GitHub Pages 发布时自动构建并设置仓库子路径。
 
-用 React、TypeScript 和 Vite 搭建界面，Canvas 绘制雪与霜，Web Audio 处理吹气和音效，MediaPipe Hand Landmarker 在浏览器里识别手势。GitHub Actions 构建到 GitHub Pages；不需要后端或 API 密钥。MediaPipe 的许可和声明随源码包附在 `public/mediapipe/`。
+## 技术与第三方组件
+
+React、TypeScript、Vite、HTML Canvas、Web Audio 与
+[MediaPipe Hand Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker)。
+MediaPipe Tasks Vision 的声明见 [LICENSE](public/mediapipe/LICENSE) 和
+[NOTICE](public/mediapipe/NOTICE)；模型与运行文件由本站提供。
